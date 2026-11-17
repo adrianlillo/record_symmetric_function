@@ -1,0 +1,22 @@
+# Build directories (including executables without an extension)
+build/
+cmake-build-*/
+bin/
+obj/
+
+# Temporary run directories containing disk bucket files
+/hook_scratch/run_*/
+
+# C/C++ compilation artifacts and executables
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.pdb
