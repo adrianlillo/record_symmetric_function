@@ -8,7 +8,7 @@ each other. The sources are in `src/`.
 
 ## 1. The hook coefficients
 
-We write $A(v)$ for the set formed by a vertex $v$ and its ancestors, $\operatorname{sub}(u)$ for
+We write $A(v)$ for the set formed by a vertex $v$ and its ancestors, $\text{sub}(u)$ for
 the subtree rooted at $u$, and $d(u)$ for the depth of $u$. By Corollary 7.7,
 
 $$
@@ -23,10 +23,10 @@ $$
 H_k=\sum_u\sum_m\frac{a_u(m,k)}{d(u)-1+m},
 $$
 
-where $a_u(m,k)$ is the number of sets of $k$ vertices of $\operatorname{sub}(u)$ whose paths to
-$u$ cover $m$ vertices. If $u$ has children $c_1,\dots,c_r$, a subset of $\operatorname{sub}(u)$
+where $a_u(m,k)$ is the number of sets of $k$ vertices of $\text{sub}(u)$ whose paths to
+$u$ cover $m$ vertices. If $u$ has children $c_1,\dots,c_r$, a subset of $\text{sub}(u)$
 amounts to deciding whether it contains $u$, and choosing a subset of each
-$\operatorname{sub}(c_i)$. So the generating functions $g_u(x,y)=\sum_{m,k}a_u(m,k)x^my^k$
+$\text{sub}(c_i)$. So the generating functions $g_u(x,y)=\sum_{m,k}a_u(m,k)x^my^k$
 satisfy
 
 $$
@@ -60,7 +60,7 @@ equal vectors land in the same file, and the files are compared one at a time.
 ## 4. Exact arithmetic
 
 Every denominator in Corollary 7.7 is at most $26$, so the program works with the integers
-$\mathrm{SCALE}\cdot H_k$, where $\mathrm{SCALE}=\operatorname{lcm}(1,\dots,26)$. Since each term
+$\mathrm{SCALE}\cdot H_k$, where $\mathrm{SCALE}=\text{lcm}(1,\dots,26)$. Since each term
 is at most $1$, these integers are at most $\mathrm{SCALE}\cdot\binom{26}{13}<2^{64}$, and so are
 all intermediate values (`checker.hpp`).
 
