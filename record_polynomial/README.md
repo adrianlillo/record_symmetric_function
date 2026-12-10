@@ -1,4 +1,4 @@
-# record_polynomial: checking that the record polynomial is a complete invariant of rooted forests
+# record_polynomial: checking the record-polynomial conjecture
 
 Conjecture 6.13 of the paper says that a rooted forest $F$ is determined, up to isomorphism, by
 its record polynomial $\mathrm{rec}_F(t)=\sum_L t^{\mathrm{rec}(L)}$. It holds for all
