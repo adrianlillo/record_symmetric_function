@@ -55,8 +55,8 @@ and 1 if an internal check stops the program (for instance, a count that differs
 
 ## Resources
 
-The run took about 2 hours on a laptop with an Intel Core i7-1360P and 32 GB of memory
-(Section 8(a) of the paper). At n = 26 it needs about 184 GB of scratch disk, 32 bytes per tree
+The run took about 2 hours on a laptop with an Intel Core i7-1360P and 32 GB of memory.
+At n = 26 it needs about 184 GB of scratch disk, 32 bytes per tree
 of the order being checked (66 GB at n = 25), and the files are deleted as they are read. It also
 needs about 30 GB of memory: 25.9 GB for the trees of the orders below 26, which are kept at 8
 bytes each, about 3.3 GB for the cache of the orders up to 18, and one bucket file at a time.
