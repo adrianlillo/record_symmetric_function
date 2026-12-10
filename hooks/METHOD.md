@@ -74,5 +74,4 @@ computed over all $n!$ labelings, for every tree of order at most $8$, which con
 
 ## 6. The run
 
-The command and its output are in [RESULTS.md](RESULTS.md). The progress bar only reads a counter
-of the work done, `progress_done`, and does not change what is computed.
+The command and its output are in [RESULTS.md](RESULTS.md).
