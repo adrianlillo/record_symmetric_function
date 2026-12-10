@@ -57,7 +57,7 @@ vectors only between trees that agree on these (`separation.cpp`). From order $2
 the prefixes are written to $257$ files according to $\mathrm{SCALE}\cdot H_2$ modulo $257$, so that
 equal vectors land in the same file, and the files are compared one at a time.
 
-## 4. Exact arithmetic
+## 4. Exact integer arithmetic
 
 Every denominator in Corollary 7.7 is at most $26$, so the program works with the integers
 $\mathrm{SCALE}\cdot H_k$, where $\mathrm{SCALE}=\text{lcm}(1,\dots,26)$. Since each term
