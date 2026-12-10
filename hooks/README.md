@@ -50,12 +50,6 @@ counts the pairs with the same $(H_2,H_3,H_4)$, whose full vectors are then comp
 `counterexamples` the trees whose full vector equals that of an earlier tree, each followed by
 a `witness` line with both trees. `total_seconds=` ends the output.
 
-On stderr: the scratch folder, and one line for each order below `--min-order` while it is prepared.
-A progress bar, one line per order, is drawn on the terminal (`/dev/tty`), never on stdout, as in
-`record_polynomial`. Its estimates are rough: with disk buckets, the second half of an order
-(comparing) usually goes faster than the first (evaluating). With `--no-progress`, or without a
-terminal, the progress of the largest orders goes to stderr as lines instead.
-
 Exit status: 0 if no two trees have the same vector, 2 if two do (the run stops at that order),
 and 1 if an internal check stops the program (for instance, a count that differs from A000081).
 
