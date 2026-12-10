@@ -2,9 +2,11 @@
 
 Machine: laptop with an Intel Core i7-1360P and 32 GB of memory.
 
-System: Windows 11, g++ 14.2 from MSYS2. Run time: about 2 hours.
+System: Windows 11
 
-Compiler: TODO (`g++ --version`). Run time: about 5.5 hours, as stated in the paper.
+Compiler: g++ 16.2.0 from MSYS2
+
+Run time: about 5.5 hours
 
 Each run prints one line per stored order and kind. `counterexamples=0` on every line means
 that no two non-isomorphic trees, and no two non-isomorphic forests with at least two
