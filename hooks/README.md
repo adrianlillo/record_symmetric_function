@@ -25,9 +25,9 @@ make clean                      # Remove build/ and generated scratch data under
 
 For a custom scratch directory: `make clean SCRATCH_DIR=path/to/scratch`.
 
-The run used for the verification:
+The command used for the verification:
 
-    ./build/hooks_checker --max-order 26    # TODO: confirm the exact command
+    ./build/hooks_checker --max-order 26    
 
 ## Options
 
