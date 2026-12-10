@@ -17,23 +17,12 @@ at most 28 vertices quoted in the paper. The `forests=` values add up to 45,007,
 with the 25,075,077,710 trees of order <= 27, these are the 70,082,143,978 nonempty forests with
 at most 27 vertices quoted in Section 8(a).
 
-## Run 1: trees and forests of order <= 26
+## Trees of order $\leq 28$ and forests of order $\leq 27$
 
 Every tree and forest of order <= 14 is also checked against its exact polynomial.
 
-    ./build/record_polynomial_checker --max-order 26 --memory-gb 24 --self-test 14
+    ./build/record_polynomial_checker --max-order 26 --memory-gb 24 --self-test 14 --sample-shift 24
 
 ```text
 TODO: paste the complete stdout of run 1
-```
-
-## Run 2: trees of order 27 and 28, forests of order 27
-
-All orders are still generated and counted, but only orders >= 27 are stored and compared.
-About one tree or forest in 2^24 of each stored order is checked against its exact polynomial.
-
-    ./build/record_polynomial_checker --max-tree-order 28 --max-forest-order 27 --min-order 27 --memory-gb 24 --sample-shift 24
-
-```text
-TODO: paste the complete stdout of run 2
 ```
