@@ -26,10 +26,9 @@ make test       # Quick self-checks (METHOD.md section 5), in a few seconds.
 make clean      # Remove build/.
 ```
 
-The two runs used for the verification:
+The run used for the verification:
 
-    ./build/record_polynomial_checker --max-order 26 --memory-gb 24 --self-test 14
-    ./build/record_polynomial_checker --max-tree-order 28 --max-forest-order 27 --min-order 27 --memory-gb 24 --sample-shift 24
+    ./build/record_polynomial_checker --max-tree-order 28 --max-forest-order 27 --memory-gb 24 --sample-shift 24
 
 ## Options
 
