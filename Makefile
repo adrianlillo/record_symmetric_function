@@ -1,31 +1,16 @@
-CXX ?= g++
-CXXFLAGS ?= -std=c++20 -O2 -Wall -Wextra -fopenmp
+# Builds both programs: hooks/build/hooks_checker and record_polynomial/build/record_polynomial_checker.
+# Each directory also builds on its own (make -C hooks, make -C record_polynomial).
+.PHONY: all hooks record_polynomial test clean
 
-# Set this to the parent directory passed with --scratch.
-SCRATCH_DIR ?= hook_scratch
+all: hooks record_polynomial
 
-SOURCES := $(wildcard src/*.cpp)
-OBJECTS := $(patsubst src/%.cpp,build/%.o,$(SOURCES))
-TARGET := build/checker
+hooks record_polynomial:
+	$(MAKE) -C $@
 
-.PHONY: all checker clean
-
-# Compile and link all sources, including src/main.cpp.
-all: $(TARGET)
-
-checker: $(TARGET)
-
-$(TARGET): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ $(LDLIBS) -o $@
-
-build/%.o: src/%.cpp Makefile | build
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
-
-build:
-	mkdir -p $@
+test:
+	$(MAKE) -C hooks test
+	$(MAKE) -C record_polynomial test
 
 clean:
-	$(RM) -r -- build "$(SCRATCH_DIR)"/run_* "$(SCRATCH_DIR)"/order_*
-
-# Recompile affected objects when an included header changes.
--include $(OBJECTS:.o=.d)
+	$(MAKE) -C hooks clean
+	$(MAKE) -C record_polynomial clean

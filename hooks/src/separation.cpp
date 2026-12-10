@@ -1,16 +1,10 @@
+// Comparison of the hook vectors of the trees of one order (METHOD.md section 3): by the prefix
+// (H_2,H_3,H_4) first, then in full, in memory or, for large orders, through disk buckets.
 #include "checker.hpp"
 #include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <map>
-
-/*
-*  This code tests whether the vector of cumulant-hook coefficients (H_2,...,H_n) 
-*  of the commutative record symmetric function distinguishes rooted trees of order n.
-*  To improve performance, the prefixes (H_2,H_3,H_4) are stored and compared first, only 
-*  resorting to comparing the full vector when prefixes coincide. 
-*  Comparisons are performed in memory or using temporary files.
-*/ 
 
 namespace hooks {
 
@@ -23,7 +17,6 @@ uint64_t number_of_unordered_pairs(uint64_t count) {
         : count * ((count - 1) / 2);
 }
 
-// Write a block of prefixed entries to a bucket file.
 void write_entries(std::ofstream& file, const std::vector<PrefixedEntry>& entries) {
     if (entries.empty()) return;
     file.write(reinterpret_cast<const char*>(entries.data()),
@@ -31,7 +24,6 @@ void write_entries(std::ofstream& file, const std::vector<PrefixedEntry>& entrie
     require(bool(file), "scratch write failed");
 }
 
-// Read the prefixed entries stored in a bucket file.
 std::vector<PrefixedEntry> read_entries(const std::filesystem::path& path) {
     const auto bytes = std::filesystem::file_size(path);
     require(bytes % sizeof(PrefixedEntry) == 0, "truncated scratch file");
@@ -46,21 +38,21 @@ std::vector<PrefixedEntry> read_entries(const std::filesystem::path& path) {
 } // namespace
 
 
-// Compute and store each tree's scaled (H_2,H_3,H_4) prefix in parallel.
 void Checker::fill_prefixes(std::vector<PrefixedEntry>& entries) const {
     #pragma omp parallel for schedule(dynamic,256)
     for (size_t i = 0; i < entries.size(); ++i) {
         auto value = evaluate(entries[i].tree, 0, PREFIX);
         entries[i].prefix = {value.hooks[2], value.hooks[3], value.hooks[4]};
+        // Progress, counted once every 256 trees (and the rest below), to cost nothing.
+        if (i % 256 == 255) progress_done.fetch_add(256, std::memory_order_relaxed);
     }
+    progress_done.fetch_add(entries.size() % 256, std::memory_order_relaxed);
 }
 
-// Group trees by (H_2,H_3,H_4) and report repeated cumulant-hook vectors. 
-// Called by Checker::check_memory and Checker::check_disk
+// Reports each tree whose full vector equals that of an earlier tree with the same prefix.
 void Checker::compare(std::vector<PrefixedEntry>& entries, Result& result) const {
     std::sort(entries.begin(), entries.end());
 
-    // Group trees by prefix 
     for (size_t group_begin = 0; group_begin < entries.size();) {
         size_t group_end = group_begin + 1;
         while (group_end < entries.size() &&
@@ -69,10 +61,8 @@ void Checker::compare(std::vector<PrefixedEntry>& entries, Result& result) const
         }
 
         const auto group_size = static_cast<uint64_t>(group_end - group_begin);
-        // Only when more than two trees share prefix, compare them fully. 
         if (group_size > 1) {
             result.candidate_pairs += number_of_unordered_pairs(group_size);
-            // Remember the first tree for each full vector and report collisions.
             std::map<Vector, Tree> tree_for_vector;
             for (size_t i = group_begin; i < group_end; ++i) {
                 const Tree tree = entries[i].tree;
@@ -88,7 +78,6 @@ void Checker::compare(std::vector<PrefixedEntry>& entries, Result& result) const
     }
 }
 
-// Check the generated trees of order n for repeated hook vectors, in memory. 
 Result Checker::check_memory(int n) const {
     Result result;
     std::vector<PrefixedEntry> entries;
@@ -100,8 +89,7 @@ Result Checker::check_memory(int n) const {
     return result;
 }
 
-// Generate trees of order n and check for repeated hook vectors,
-// using temporary disk buckets to limit memory use.
+// With disk buckets, to bound memory. Equal vectors have equal H_2, so they meet in one bucket.
 Result Checker::check_disk(int n, const std::filesystem::path& scratch) {
     constexpr size_t BUCKETS = 257;
     constexpr size_t BATCH_SIZE = 1000000;
@@ -112,7 +100,6 @@ Result Checker::check_disk(int n, const std::filesystem::path& scratch) {
     Result result;
     bool retain = n < max_order; // smaller pools are needed to enumerate the next order
 
-    // Generate trees and write the prefixed entries to bucket files.
     {
         std::array<std::ofstream, BUCKETS> bucket_files;
         for (size_t b = 0; b < BUCKETS; ++b) {
@@ -134,7 +121,7 @@ Result Checker::check_disk(int n, const std::filesystem::path& scratch) {
             }
             result.trees += batch.size();
             batch.clear();
-            if (result.trees % 20000000 == 0)
+            if (!progress_bar && result.trees % 20000000 == 0)
                 std::cerr << "n=" << n << " evaluated=" << result.trees << '\n';
         };
         enumerate(n, [&](Tree tree) {
@@ -158,6 +145,7 @@ Result Checker::check_disk(int n, const std::filesystem::path& scratch) {
         auto entries = read_entries(path);
         compare(entries, result);
         read_count += entries.size();
+        progress_done.fetch_add(entries.size(), std::memory_order_relaxed);
         fs::remove(path);
     }
     require(read_count == result.trees, "scratch entry count mismatch");

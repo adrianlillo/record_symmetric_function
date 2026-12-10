@@ -4,8 +4,8 @@ cmake-build-*/
 bin/
 obj/
 
-# Temporary run directories containing disk bucket files
-/hook_scratch/run_*/
+# Scratch data of hooks/build/hooks_checker, created where it is run
+hook_scratch/
 
 # C/C++ compilation artifacts and executables
 *.o
@@ -20,3 +20,6 @@ obj/
 *.exe
 *.out
 *.pdb
+
+# WSL zone identifiers
+*:Zone.Identifier
