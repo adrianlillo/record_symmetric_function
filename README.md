@@ -5,8 +5,7 @@ Code for the two computations of Section 8(a) of
 > Adrián Lillo and Mercedes Rosas, *Record partitions determine rooted forests: a Hopf-algebraic
 > approach*, [arXiv:TODO](https://arxiv.org/abs/TODO).
 
-Theorem numbers refer to the arXiv version. The version of this repository that goes with the
-paper is tagged `paper-v1`.
+Theorem numbers refer to the arXiv version. 
 
 [`hooks/`](hooks/): Conjecture 6.9 holds for all 8,991,343,381 rooted trees with at most 26
 vertices. No two of them have the same hook coefficients, or equivalently the same expected
