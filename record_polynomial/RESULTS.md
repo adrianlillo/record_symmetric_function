@@ -6,7 +6,7 @@ System: Windows 11
 
 Compiler: g++ 16.2.0 from MSYS2
 
-Run time: about 5.5 hours
+Run time: about 7.5 hours
 
 Each run prints one line per stored order and kind. `counterexamples=0` on every line means
 that no two non-isomorphic trees, and no two non-isomorphic forests with at least two
