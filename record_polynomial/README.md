@@ -66,7 +66,7 @@ instance, a count that differs from A000081).
 The fingerprint tables take 4 bytes per slot, at load at most 0.7. With `--memory-gb 24`, the
 first run uses 6 passes with 23.9 GB of tables, and the second 22 passes with 23.4 GB (the
 `passes` and `table_GB` of their header lines). Each pass generates every tree and forest again.
-No scratch disk is used. The computation took about 5.5 hours on a laptop with an Intel Core
+No scratch disk is used. The computation took about 7.5 hours on a laptop with an Intel Core
 i7-1360P and 32 GB of memory (Section 8(a) of the paper).
 
 ## Files
